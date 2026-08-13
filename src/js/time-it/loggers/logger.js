@@ -1,5 +1,5 @@
 import { fetchData } from '../utils/fetch.js';
-import { pluckMultiple } from '/imports/collections/collections.js';
+import { pluck } from '/imports/collections/collections.js';
 import Chart from 'chart.js/auto';
 import CreateConfig from './config/chart-config.js';
 import { createDescription, createTestsTable, createComparisonTable, createComparisonChart}
@@ -88,7 +88,8 @@ export default class Logger {
 
     renderComparisonChart(results) {
         const chartSection = this.appendElement('comparisonChart', createComparisonChart());
-        const [ops, labels] = pluckMultiple(results, 'opsPerSecond', 'description');
+        const ops = results.map(result => result.opsPerSecond);
+        const labels = results.map(result => result.description);
 
         // setup config for chart
         const chartConfig = new CreateConfig('bar', {

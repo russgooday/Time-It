@@ -9,6 +9,6 @@ export { find, findArray } from './internals/_find.js';
 export { map, mapArray } from './internals/_map.js';
 export { flatMap, flatMapObject, flatMapArray } from './internals/_flatMap.js';
 export { reduce, reduceArray, reduceObject } from './internals/_reduce.js';
-export { pluck, pluckMultiple } from './internals/_pluck.js';
+export { pluck } from './internals/_pluck.js';
 export { pickSome } from './internals/_pickSome.js';
 export { wraps } from './internals/_wraps.js';
