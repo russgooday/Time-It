@@ -50,7 +50,7 @@ export function calculateBatchSize(fn, runs = 10, intervalTime = 25) {
  */
 export async function benchmark(fn, options = {}) {
     const {
-        totalDuration = 10000,
+        totalDuration = 5000,
         warmUpRuns = warmup(fn),
         batchSize = calculateBatchSize(fn),
         minRuns = 30
