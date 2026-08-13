@@ -1,0 +1,268 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..700;1,100..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap");
+/* A (more) Modern CSS Reset Andy Bell */
+@layer reset {
+  /* Box sizing rules */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  /* Prevent font size inflation */
+  html {
+    -moz-text-size-adjust: none;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+  }
+  /* Remove default margin in favour of better control in authored CSS */
+  body,
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  figure,
+  blockquote,
+  dl,
+  dd {
+    margin-block-end: 0;
+  }
+  /* Remove list styles on ul, ol elements with a list role, which suggests default styling will be removed */
+  ul[role=list],
+  ol[role=list] {
+    list-style: none;
+  }
+  /* Set core body defaults */
+  body {
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+  /* Set shorter line heights on headings and interactive elements */
+  h1,
+  h2,
+  h3,
+  h4,
+  button,
+  input,
+  label {
+    line-height: 1.1;
+  }
+  /* Balance text wrapping on headings */
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  /* A elements that don't have a class get default styles */
+  a:not([class]) {
+    -webkit-text-decoration-skip: ink;
+            text-decoration-skip-ink: auto;
+    color: currentColor;
+  }
+  /* Make images easier to work with */
+  img,
+  picture {
+    max-width: 100%;
+    display: block;
+  }
+  /* Inherit fonts for inputs and buttons */
+  input,
+  button,
+  textarea,
+  select {
+    font-family: inherit;
+    font-size: inherit;
+  }
+  /* Make sure textareas without a rows attribute are not tiny */
+  textarea:not([rows]) {
+    min-height: 10em;
+  }
+  /* Anything that has been anchored to should have extra scroll margin */
+  :target {
+    scroll-margin-block: 5ex;
+  }
+}
+@layer components {
+  .hljs {
+    display: block;
+    overflow-x: auto;
+    padding: 0.5em;
+    background: #272822;
+    color: #ddd;
+  }
+  .hljs-tag,
+  .hljs-keyword,
+  .hljs-selector-tag,
+  .hljs-literal,
+  .hljs-strong,
+  .hljs-name {
+    color: #f92672;
+  }
+  .hljs-code {
+    color: #66d9ef;
+  }
+  .hljs-class .hljs-title {
+    color: white;
+  }
+  .hljs-attribute,
+  .hljs-symbol,
+  .hljs-regexp,
+  .hljs-link {
+    color: #bf79db;
+  }
+  .hljs-string,
+  .hljs-bullet,
+  .hljs-subst,
+  .hljs-title,
+  .hljs-section,
+  .hljs-emphasis,
+  .hljs-type,
+  .hljs-built_in,
+  .hljs-builtin-name,
+  .hljs-selector-attr,
+  .hljs-selector-pseudo,
+  .hljs-addition,
+  .hljs-variable,
+  .hljs-template-tag,
+  .hljs-template-variable {
+    color: #a6e22e;
+  }
+  .hljs-comment,
+  .hljs-quote,
+  .hljs-deletion,
+  .hljs-meta {
+    color: #75715e;
+  }
+  .hljs-keyword,
+  .hljs-selector-tag,
+  .hljs-literal,
+  .hljs-doctag,
+  .hljs-title,
+  .hljs-section,
+  .hljs-type,
+  .hljs-selector-id {
+    font-weight: bold;
+  }
+}
+@layer base {
+  :root {
+    --background-color: hsl(0, 0%, 5%);
+    --background-color-secondary: hsl(0, 0%, 8%);
+    --background-color-tertiary: hsl(0, 0%, 10%);
+    --primary-color: hsl(0, 0%, 85%);
+    --secondary-color: hsl(340, 12%, 57%);
+    --hover-color: aliceblue;
+    --width: fit-content;
+    --grid-color: hsl(0, 0%, 20%);
+  }
+}
+@layer base {
+  body {
+    background-color: var(--background-color);
+    color: var(--primary-color);
+    font-family: "Poppins", sans-serif;
+    padding: 2rem;
+  }
+  h1 {
+    font-family: "Roboto", sans-serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+  }
+  h2, h3, h4, caption {
+    font-family: "Poppins", sans-serif;
+    font-weight: 300;
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: rgb(237, 210, 20);
+  }
+  h4 {
+    font-size: 1.15rem;
+    color: var(--primary-color);
+    font-weight: 400;
+  }
+  p {
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    color: #ccc;
+  }
+  hr {
+    width: 100%;
+    margin: 0.5rem 0 2rem;
+    border: 0;
+    border-top: 1px solid var(--secondary-color);
+  }
+}
+@layer layout {
+  .container {
+    margin-inline: auto;
+    max-width: 1200px;
+    min-width: 600px;
+    width: 100%;
+    margin-bottom: 2rem;
+    padding: 2rem;
+    background-color: var(--background-color-secondary);
+  }
+}
+@layer components {
+  #description {
+    /* code blocks */
+  }
+  #description pre {
+    /* width: fit-content; */
+    margin-bottom: 1rem;
+  }
+  #description pre code.hljs {
+    font-family: "Roboto Mono", monospace;
+    font-size: 1rem;
+    padding: 1rem 2rem;
+    background-color: var(--background-color-tertiary);
+    overflow-x: hidden;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 576px;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid var(--secondary-color);
+  }
+  table caption {
+    text-align: left;
+    margin-bottom: 1rem;
+  }
+  table th {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--primary-color);
+  }
+  table td,
+  table th {
+    position: relative;
+    border: 0;
+    text-align: left;
+    padding: 0.75rem 1.25rem;
+  }
+  table td {
+    font-family: "Roboto Mono", monospace;
+  }
+  table td.description {
+    font-family: "Poppins", sans-serif;
+  }
+  table tr:has(th) {
+    vertical-align: top;
+    background-color: var(--background-color-tertiary);
+    border-bottom: 1px solid var(--secondary-color);
+  }
+  table tr:nth-child(2n+3) {
+    border-top: 1px solid #292929;
+    border-bottom: 1px solid #292929;
+    background-color: var(--background-color-tertiary);
+  }
+  table .skipped {
+    color: red;
+  }
+}
